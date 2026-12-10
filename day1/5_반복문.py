@@ -32,8 +32,19 @@ while i<=3 :
     print(i)
     i+=1
 
-while True :
-    command = input("입력 : ")
-    if command == "종료" :
-        break
-    print("입력한 내용 : ",command)
+# while True :
+#     command = input("입력 : ")
+#     if command == "종료" :
+#         break
+#     print("입력한 내용 : ",command)
+
+for index, name in enumerate(["사과", "바나나", "포도"], start=1) :
+    print(index, name)
+
+#양의 정수 n의 팩토리얼 구하기
+a = int(input("숫자 입력 : "))
+b = 1
+for num in range(1,a+1) :
+    b *= num
+print(b)
+    

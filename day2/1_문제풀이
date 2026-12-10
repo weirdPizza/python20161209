@@ -1,0 +1,163 @@
+# stations = ("서울", "광명", "천안아산", "대전", "동대구", "부산")
+# print("출발역:",stations[0])
+# print("도착역:",stations[-1])
+# print("전체역:",len(stations),"개")
+# print("중간 정차역 :",stations[2:5])
+
+# station = input("역 이름 입력 : ")
+# if station in stations :
+#     print(f"{station}은 {stations.index(station)+1}번째 역 입니다.")
+# else : 
+#     print("운행하지 않는 역입니다.")
+
+
+# lockers = {101: "민수", 102: "", 103: "지영", 104: ""}
+# while True :
+#     num = int(input("사물함 번호(종료: 0): "))
+#     if num in lockers :
+#         # 존재하는 사물함 번호
+#         if lockers[num] != "" :
+#             # 누군가 사용하는 사물함
+#             print("현재 이용자:",lockers[num])
+#             back = input("반납하시겠습니까? (y/n):")
+#             if back.upper() == "Y" :
+#                 lockers[num] = ""
+#                 print(f"{num}번 사물함 반납 완료")
+#         else :
+#             # 사용하지 않는 사물함 -> 대여 가능
+#             name = input("이용자 이름 :")
+#             lockers[num] = name
+#             print(f"{num}번 사물함 배정 완료")
+        
+#     elif num == 0 :
+#         print("종료되었습니다.")
+#         break
+#     else :
+#         # 존재 X
+#         print("존재하지 않는 사물함입니다.")
+
+# count = 0
+# for locker in lockers :
+#     if(lockers[locker] == "") :
+#         print(f"{locker}번 : 비어 있음")
+#         count+=1
+#     else :
+#         print(f"{locker}번 : {lockers[locker]}")
+# print("빈 사물함 :",count,"개")
+
+
+
+# required = {"텐트", "침낭", "랜턴", "물", "의자"}
+# packed = {"텐트", "랜턴", "물", "카메라"}
+
+# print("챙긴 필수 준비물:", required&packed)
+# print("빠진 준비물:", required-packed)
+# print("추가 준비물: ", packed-required)
+
+# add_packed = input("새로 챙긴 물건:")
+# packed.add(add_packed)
+# print("남은 준비물:", required-packed)
+# print("남은 준비물 개수:", len(required-packed),"개")
+# if len(required-packed) == 0 :
+#     print("출발 준비 완료")
+# else :
+#     print("준비물이 부족합니다.")
+
+
+# balances = {"민수": 3000, "지영": 1000, "수빈": 5000}
+# fares = (("버스", 1500), ("지하철", 1400), ("마을버스", 1200))
+# rides = [("민수", "버스"), ("지영", "지하철"),
+#          ("수빈", "마을버스"), ("민수", "지하철"),
+#          ("현우", "버스"), ("수빈", "택시")]
+
+# fares_dict = dict(fares)
+# print(fares_dict)
+
+# use_ride = None
+# for info in rides :
+#     name, ride = info
+#     if(name not in balances) :
+#         use_ride = 3
+
+#     price = 0
+
+#     for fare in fares :
+#         if fare[0] == ride :
+#             price = fare[1]
+#             break
+#         else :
+#             # 이용 못하는 교통
+#             use_ride = 2
+#     # 가격 기억하고
+#     if name in balances :
+#         # 내역에 사람 존재
+#         if balances[name] >= price :
+#             # 돈 있음
+#             balances[name] -= price
+#             use_ride = 1
+#         else :
+#             # 거지
+#             #print("잔액 부족")
+#             user_ride = 0
+
+#     if use_ride == 1 :
+#         print(f"{name} / {ride} : 이용완료 (잔액 {balances[name]}원)")
+#     elif use_ride == 2 :
+#         print(f"{name} / {ride} : 이용불가")
+#     elif use_ride == 3 :
+#         print(f"{name} / {ride} : 미등록 카드")
+#     elif use_ride == 0 : 
+#         print(f"{name} / {ride} : 잔액 부족")
+    
+    
+balances = {"민수": 3000, "지영": 1000, "수빈": 5000}
+fares = (
+    ("버스", 1500),
+    ("지하철", 1400),
+    ("마을버스", 1200)
+)
+rides = [
+    ("민수", "버스"),
+    ("지영", "지하철"),
+    ("수빈", "마을버스"),
+    ("민수", "지하철"),
+    ("현우", "버스"),
+    ("수빈", "택시")
+]
+count = 0
+price_map = {}
+
+fares_dict = dict(fares)
+print(fares_dict)
+# {'버스': 1500, '지하철': 1400, '마을버스': 1200}
+
+for info in rides :
+    name, ride = info
+    text = None
+    if(name not in balances) :
+        text = "미등록 카드"
+    elif ride not in fares_dict :
+        text = "이용 불가"
+    else :
+        # 이용가능
+        if balances[name] >= fares_dict[ride] :
+            text = "이용 완료"
+            balances[name] -= fares_dict[ride]
+            price_map[name] = fares_dict[ride]
+        else : 
+            text = "잔액 부족"
+    if(text == "이용 완료") :
+        print(f"{name} / {ride} : {text} (잔액 {balances[name]}원)")
+        count +=1
+    else :
+        print(f"{name} / {ride} : {text}")
+
+print("성공한 이용 : ",count,"건")
+print(f"총 차감 금액 : {sum(price_map.values())}원")
+print(price_map)
+
+
+
+        
+
+    
