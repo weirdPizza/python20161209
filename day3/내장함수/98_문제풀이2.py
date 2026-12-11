@@ -45,3 +45,4 @@ for email in cleaned :
 
 for domain, cnt in sorted(domain_map.items()) :
     print(f"{domain} : {cnt}명")
+# 이 코드, 쌤 꺼 참고하는 게 나아.
