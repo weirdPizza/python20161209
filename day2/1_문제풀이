@@ -143,9 +143,10 @@ for info in rides :
         if balances[name] >= fares_dict[ride] :
             text = "이용 완료"
             balances[name] -= fares_dict[ride]
-            price_map[name] = fares_dict[ride]
+            price_map[name] = balances[name]
         else : 
             text = "잔액 부족"
+            price_map[name] = balances[name]
     if(text == "이용 완료") :
         print(f"{name} / {ride} : {text} (잔액 {balances[name]}원)")
         count +=1
